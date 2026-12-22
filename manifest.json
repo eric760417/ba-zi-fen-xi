@@ -1,0 +1,1 @@
+{"background_color": "#fff7ed", "description": "八字姓名學工作台：排八字、姓名五格、取名、合盤、團隊分組與命理延伸工具。資料存放在使用者自己的瀏覽器。", "display": "standalone", "icons": [{"purpose": "any", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "zh-TW", "name": "八字分析", "orientation": "portrait", "scope": "./", "short_name": "八字分析", "start_url": "./index.html", "theme_color": "#7c2d12"}
