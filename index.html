@@ -90,10 +90,50 @@ th{color:var(--dim);font-weight:600;font-size:13px}
 .list>li{padding:10px 12px;background:var(--surface2);border-radius:10px;margin-bottom:8px}
 .muted{color:var(--dim);font-size:13.5px}
 .cur{outline:2px solid var(--gold)}
+.rail{display:none}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.subtabs button{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);
+  font-size:14.5px;font-weight:600;color:var(--dim);min-height:40px}
+.subtabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.step{border-top:1px dashed var(--border);padding-top:10px;margin-top:10px}
+.step:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.step h4{margin:0 0 8px;font-size:14px}
+.step h4 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:var(--on-accent);font-size:13px;margin-right:6px}
+details.fold{margin-top:8px} details.fold summary{cursor:pointer;font-weight:600;color:var(--dim);padding:6px 0}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:86px 1fr 52px;gap:10px;align-items:center;padding:8px 10px;
+  background:var(--surface2);border-radius:10px;margin-bottom:8px}
+.timeline li.cur{outline:2px solid var(--gold)}
+.timeline .gz{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px}
+.timeline .yr{font-size:12px;color:var(--dim)}
+.favgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.favgrid>div{background:var(--surface2);border-radius:12px;padding:14px;text-align:center}
+.favgrid .big{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.quick button{text-align:left;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);min-height:64px}
+.quick b{display:block;font-size:16px}.quick span{font-size:13px;color:var(--dim)}
+@media(min-width:960px){
+  .layout{grid-template-columns:196px 330px 1fr}
+  .rail{display:block;position:sticky;top:12px;background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+  .rail .brand{font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.15em;padding:4px 8px 10px}
+  .rail button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;
+    padding:10px;border-radius:10px;color:var(--dim);font-weight:600;min-height:52px}
+  .rail button .glyph{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:900;width:26px;text-align:center}
+  .rail button small{display:block;font-weight:400;font-size:12px}
+  .rail button[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+}
+@media(max-width:600px){
+  .tblwrap{overflow-x:visible}
+  table{table-layout:fixed}
+  th,td{padding:6px 4px;font-size:13px;word-break:break-word}
+  .favgrid{grid-template-columns:1fr 1fr}
+  .timeline li{grid-template-columns:72px 1fr 44px}
+}
 .bottomnav{display:none}
 @media(max-width:959px){
   .toast{bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .tabs{display:none}
   .wrap{padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
     background:var(--surface);border-top:1px solid var(--border);
@@ -101,6 +141,7 @@ th{color:var(--dim);font-weight:600;font-size:13px}
   .bottomnav button{border:0;background:none;font-size:12.5px;font-weight:600;color:var(--dim);
     padding:8px 2px;border-radius:9px;min-height:44px}
   .bottomnav button[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+  .bottomnav button .glyph{display:block;font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;line-height:1.2}
 }
 .modal{position:fixed;inset:0;background:rgba(10,14,24,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
 .modal .box{background:var(--surface);border-radius:16px;padding:20px;max-width:440px;width:100%}
@@ -109,7 +150,7 @@ th{color:var(--dim);font-weight:600;font-size:13px}
 pre.read{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.8;margin:0}
 #printArea{display:none}
 @media print{
-  body{background:#fff} .wrap,.bottomnav,.toast{display:none!important}
+  body{background:#fff} .wrap,.bottomnav,.rail,.toast{display:none!important}
   #printArea{display:block;color:#111;padding:24px;font-family:"Noto Serif TC",serif}
   #printArea table{font-size:13px} #printArea th,#printArea td{border:1px solid #999}
 }
@@ -119,32 +160,37 @@ pre.read{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.8;margin
 <div class="wrap">
   <div class="intro">
     <h1 class="serif">八字姓名學工作台</h1>
-    <span class="chip">公版・免登入</span>
+    <span class="chip">公版 v1.2.0・免登入</span>
     <span class="chip">資料只存在你自己的瀏覽器，不同裝置不同步</span>
     <span class="chip warn">傳統命理詮釋，僅供參考</span>
   </div>
   <div class="layout">
+    <nav class="rail" id="rail" aria-label="主要入口"></nav>
     <aside class="side">
       <section class="card" aria-label="輸入命盤資料">
         <h2>排盤輸入</h2>
-        <p class="sub">姓名、生日、時辰、出生地一次輸入，八字與姓名學一起算。</p>
+        <p class="sub">依序填三步，命盤即時重算；草稿自動存在這台裝置的瀏覽器。</p>
+        <div class="step"><h4><span class="n">1</span>姓名與性別</h4>
         <label class="f"><span>姓名（全名）</span><input type="text" id="inName" placeholder="例如：王小明" autocomplete="off"></label>
         <div class="grid2">
           <label class="f"><span>性別（大運順逆）</span>
             <select id="inGender"><option>男</option><option>女</option></select></label>
           <label class="f"><span>姓氏字數</span>
             <select id="inSurnameLen"><option value="1">單姓（1字）</option><option value="2">複姓（2字）</option></select></label>
-        </div>
+        </div></div>
+        <div class="step"><h4><span class="n">2</span>出生日期與時間</h4>
         <label class="f"><span>出生日期（國曆）</span><input type="date" id="inDate"></label>
         <div class="grid2">
           <label class="f"><span>出生時間</span><input type="time" id="inTime"></label>
           <label class="f"><span>&nbsp;</span>
             <label class="switch" style="margin:0"><input type="checkbox" id="inNoTime"> 時辰未知</label></label>
-        </div>
+        </div></div>
+        <div class="step"><h4><span class="n">3</span>出生地與校正</h4>
         <label class="f"><span>出生地（真太陽時校正）</span><select id="inCity"></select></label>
         <label class="f" id="lonWrap" hidden><span>自訂經度（東經，度）</span>
           <input type="number" id="inLon" step="0.01" value="120"></label>
-        <label class="switch"><input type="checkbox" id="inTrueSolar" checked> 依出生地校正真太陽時（經度差＋均時差）</label>
+        <label class="switch"><input type="checkbox" id="inTrueSolar" checked> 依出生地校正真太陽時（經度差＋均時差）</label></div>
+        <p class="muted" id="draftHint" style="margin:8px 0 0">草稿會自動儲存，重新整理不會消失。</p>
         <div class="btnrow">
           <button class="btn primary" id="btnChart" type="button">排盤看結果</button>
           <button class="btn" id="btnExample" type="button">載入範例</button>
@@ -154,11 +200,11 @@ pre.read{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.8;margin
       </section>
       <section class="card">
         <h3>使用說明</h3>
-        <p class="muted" style="margin:0">這是分享公版：起始空白，沒有任何人的命盤資料。你輸入與儲存的內容只放在這台裝置的瀏覽器（localStorage），清除瀏覽器資料會一併消失，建議定期到「設定」匯出 JSON 備份。AI 論命可用免費範本解讀，或填你自己的 API Key（費用自付）。</p>
+        <p class="muted" style="margin:0">這是分享公版：起始空白，沒有任何人的命盤資料。你輸入與儲存的內容只放在這台裝置的瀏覽器（localStorage），清除瀏覽器資料會一併消失，建議定期到「工具庫・設定」匯出 JSON 備份。AI 論命可用免費範本解讀，或填你自己的 API Key（費用自付）。</p>
       </section>
     </aside>
     <main>
-      <nav class="tabs" id="tabs" aria-label="功能分頁"></nav>
+      <nav class="subtabs" id="tabs" aria-label="功能分頁"></nav>
       <div id="content" aria-live="polite"></div>
     </main>
   </div>
@@ -2639,14 +2685,26 @@ const EL_COLOR = {"木":"var(--el-木)","火":"var(--el-火)","土":"var(--el-�
 const LS_KEY = "bazi-public-v1";
 const LS_AIKEY = "bazi-public-aikey";
 
-const TABS = [
-  ["overview","命盤總覽"],["name","姓名學"],["naming","取名藝名"],["compat","合盤"],
-  ["team","團隊分組"],["role","身分命盤"],["tools","延伸工具"],["ai","AI 論命"],
-  ["library","命盤庫"],["settings","設定"],
+const GROUPS = [
+  ["home","總覽","日","今日運勢與命盤結論"],
+  ["chart","命盤","命","排盤、大運、身分"],
+  ["nameG","姓名學","名","五格三才、取名藝名"],
+  ["compatG","合盤團隊","合","合盤、團隊分組"],
+  ["toolsG","工具庫","庫","工具、命盤庫、AI、設定"],
 ];
+const GROUP_TABS = {
+  home: [["home","今日總覽"]],
+  chart: [["overview","命盤總覽"],["role","身分命盤"]],
+  nameG: [["name","姓名學"],["naming","取名藝名"]],
+  compatG: [["compat","合盤"],["team","團隊分組"]],
+  toolsG: [["tools","延伸工具"],["ai","AI 論命"],["library","命盤庫"],["settings","設定與備份"]],
+};
+const TAB_GROUP = {};
+Object.entries(GROUP_TABS).forEach(([g,ts]) => ts.forEach(([t]) => TAB_GROUP[t] = g));
+const TABS = Object.values(GROUP_TABS).flat();
 
 let S = {
-  tab: "overview",
+  tab: "home",
   input: { name:"", gender:"男", surnameLen:1, birthDate:"", birthTime:"", noTime:false,
            city:"台北市", longitude:121.56, useTrueSolar:true },
   library: [],           // {id,name,gender,surnameLen,birthDate,birthTime,noTime,city,longitude,useTrueSolar,relation,tags,note,createdAt}
@@ -2751,8 +2809,9 @@ function renderOverview(){
     '<div class="pillar"><div class="lab">' + p.label + '</div><div class="god">' + p.stemGod + "</div>" +
     '<div class="gz"><span style="color:' + EL_COLOR[F.STEM_ELEMENT[p.stem]] + '">' + p.stem + "</span>" +
     '<span style="color:' + EL_COLOR[F.STEM_ELEMENT[(p.hidden[0] || p.stem)]] + '">' + p.branch + "</span></div>" +
+    '<div class="meta">納音 ' + p.nayin + '</div><details class="fold"><summary>藏干十神</summary>' +
     '<div class="meta">地支十神 ' + p.branchGod + "<br>藏干 " + p.hidden.map((h, k) => h + "(" + p.hiddenGods[k] + ")").join(" ") +
-    "<br>納音 " + p.nayin + "</div></div>").join("") + "</div>";
+    "</div></details></div>").join("") + "</div>";
   const elements = c.elements.map((e) =>
     '<div class="elrow"><span style="font-weight:700;color:' + EL_COLOR[e.name] + '">' + e.name + "</span>" +
     scoreBar(e.pct, EL_COLOR[e.name]) + "<span>" + e.pct + "%</span></div>").join("");
@@ -2800,6 +2859,52 @@ function renderOverview(){
     '<button class="btn" data-act="export" data-kind="word">Word (.doc)</button>' +
     '<button class="btn" data-act="export" data-kind="slides">簡報 HTML</button>' +
     '<button class="btn" data-act="export" data-kind="card">命盤卡 SVG</button></div></section>';
+}
+
+/* ---------- 總覽（首頁） ---------- */
+function renderHome(){
+  const c = chart();
+  if(!c) return '<section class="card"><h2>先排一張命盤</h2>' +
+    '<p class="sub">左側（手機在上方）依序填三步：姓名性別、出生日期時間、出生地；填好生日，今日運勢、四柱與喜用五行會出現在這裡。起始空白，沒有任何人的命盤資料。</p>' +
+    '<div class="btnrow"><button class="btn primary" data-act="example">載入範例（王小明）</button></div></section>' +
+    '<section class="card"><h3>五個入口</h3><div class="quick">' +
+    GROUPS.slice(1).map(([g,label,,hint]) =>
+      '<button type="button" data-group="' + g + '"><b>' + label + '</b><span>' + hint + '</span></button>').join("") +
+    "</div></section>";
+  const pillars = '<div class="pillars">' + c.pillars.map((p) =>
+    '<div class="pillar"><div class="lab">' + p.label + '</div><div class="god">' + p.stemGod + "</div>" +
+    '<div class="gz"><span style="color:' + EL_COLOR[F.STEM_ELEMENT[p.stem]] + '">' + p.stem + "</span>" +
+    '<span style="color:' + EL_COLOR[F.STEM_ELEMENT[(p.hidden[0] || p.stem)]] + '">' + p.branch + "</span></div>" +
+    '<div class="meta">納音 ' + p.nayin + "</div></div>").join("") + "</div>";
+  const elements = c.elements.map((e) =>
+    '<div class="elrow"><span style="font-weight:700;color:' + EL_COLOR[e.name] + '">' + e.name + "</span>" +
+    scoreBar(e.pct, EL_COLOR[e.name]) + "<span>" + e.pct + "%</span></div>").join("");
+  const cur = c.dayun.find((d) => d.current);
+  const timeline = '<ul class="timeline">' + c.dayun.map((d) =>
+    '<li' + (d.current ? ' class="cur"' : "") + '><div><div class="gz">' + d.ganZhi + '</div><div class="yr">' +
+    d.ages + "・" + d.years + '</div></div><div>' + scoreBar(d.score) +
+    '<div class="yr">' + d.stemGod + "／" + d.branchGod + (d.current ? "・現在" : "") + '</div></div>' +
+    "<b>" + d.score + "</b></li>").join("") + "</ul>";
+  const annuals = '<ul class="timeline">' + c.annuals.slice(0,5).map((a) =>
+    '<li><div><div class="gz">' + a.ganZhi + '</div><div class="yr">' + a.year + " 年</div></div><div>" +
+    scoreBar(a.score) + '<div class="yr">' + a.stemGod + "／" + a.branchGod + "・" + esc(a.relation || "—") +
+    "</div></div><b>" + a.score + "</b></li>").join("") + "</ul>";
+  return dailyCard(c) +
+  '<section class="card"><h2>' + esc(S.input.name || "命盤") + "・" + c.dayStem + c.dayElement +
+    "日主・屬" + c.zodiac + "・" + c.strength.level + "</h2>" +
+    '<p class="sub">' + esc(c.summary) + "</p>" + pillars +
+    '<div class="btnrow"><button class="btn" data-tab="overview">看完整命盤</button>' +
+    '<button class="btn" data-tab="name">看姓名學</button>' +
+    '<button class="btn" data-tab="ai">AI 論命</button></div></section>' +
+  '<section class="card"><h3>喜用五行一眼看懂</h3><div class="favgrid">' +
+    '<div><div class="muted">喜用・扶身</div><div class="big">' + c.favorable.join("・") + "</div></div>" +
+    '<div><div class="muted">忌神・多留意</div><div class="big">' + c.avoid.join("・") + "</div></div></div>" +
+    '<div style="margin-top:12px">' + elements + "</div>" +
+    '<p class="muted">' + esc(c.favorableText) + "</p></section>" +
+  '<section class="card"><h3>大運・流年時間軸</h3>' +
+    '<p class="sub">' + c.dayunDirection + "，約 " + c.startAge + " 歲起運" +
+    (cur ? "；現在行 " + cur.ganZhi + " 大運（助力 " + cur.score + "）" : "") + "。助力分高適合主動爭取，低適合守成累積。</p>" +
+    timeline + "<h3 style='margin-top:16px'>近五年流年</h3>" + annuals + "</section>";
 }
 
 /* ---------- 姓名學 ---------- */
@@ -3583,11 +3688,11 @@ function renderSettings(){
     esc('<link rel="manifest" href="manifest.webmanifest">\n<script>\nif ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");\n<\/script>') +
     '</pre>' +
     '<p class="muted">安卓浮動視窗、通知連動等原生功能未實作：那需要另外打包 APK（例如用 Capacitor/TWA 包裝本站），本公版只提供 PWA 與單檔 HTML。APK 若要放 GitHub Release 下載，請在自己的 repo 建立 Release 上傳。</p></section>' +
-  '<section class="card"><h3>關於公版</h3><p class="muted">起始空白、不含任何個人命盤與 AI Key；排盤公式（真太陽時、強弱六級、五格數理、合盤權重）都在畫面上公開。傳統命理詮釋框架，僅供參考，不做醫療、投資、法律的確定性斷言。</p></section>';
+  '<section class="card"><h3>關於公版 v1.2.0</h3><p class="muted">起始空白、不含任何個人命盤與 AI Key；排盤公式（真太陽時、強弱六級、五格數理、合盤權重）都在畫面上公開。傳統命理詮釋框架，僅供參考，不做醫療、投資、法律的確定性斷言。</p></section>';
 }
 function backupExport(){
   const data = JSON.parse(JSON.stringify(S));
-  download("八字分析-備份.json", JSON.stringify({app:"bazi-public", version:1,
+  download("八字分析-備份.json", JSON.stringify({app:"bazi-public", version:"1.2.0",
     exportedAt:new Date().toISOString(), data}, null, 2), "application/json;charset=utf-8");
   toast("已匯出備份（不含 AI Key）");
 }
@@ -3606,11 +3711,16 @@ function exportSingle(blank){
 }
 
 /* ---------- 主渲染與事件 ---------- */
-const RENDER = { overview:renderOverview, name:renderName, naming:renderNaming, compat:renderCompat,
+const RENDER = { home:renderHome, overview:renderOverview, name:renderName, naming:renderNaming, compat:renderCompat,
   team:renderTeam, role:renderRole, tools:renderTools, ai:renderAI, library:renderLibrary, settings:renderSettings };
 function render(){
-  $$("#tabs button, #bottomNav button").forEach((b) =>
-    b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
+  if(!RENDER[S.tab]) S.tab = "home";
+  const group = TAB_GROUP[S.tab] || "home";
+  $$("#rail button, #bottomNav button").forEach((b) =>
+    b.setAttribute("aria-selected", String(b.dataset.group === group)));
+  $("#tabs").innerHTML = GROUP_TABS[group].map(([id, label]) =>
+    '<button type="button" data-tab="' + id + '" aria-selected="' + String(id === S.tab) + '">' + label + "</button>").join("");
+  $("#tabs").style.display = GROUP_TABS[group].length > 1 ? "" : "none";
   $("#content").innerHTML = (RENDER[S.tab] || renderOverview)();
   if(S.tab === "role") runRole();
   if(S.tab === "tools") bindTool();
@@ -3644,6 +3754,8 @@ function readInputs(){
   $("#inTime").disabled = S.input.noTime;
   $("#lonWrap").hidden = city !== "自訂經度";
   saveState();
+  const dh = $("#draftHint");
+  if(dh) dh.textContent = "草稿已自動儲存 " + new Date().toTimeString().slice(0,5) + "（本機瀏覽器，重新整理不會消失）。";
 }
 function loadExample(){
   S.input = { name:"王小明", gender:"男", surnameLen:1, birthDate:"1990-05-15", birthTime:"10:30",
@@ -3655,20 +3767,25 @@ function init(){
   loadState();
   $("#inCity").innerHTML = F.CITIES.map((c) =>
     '<option value="' + esc(c.name) + '">' + esc(c.name) + "（東經 " + c.lon + "°）</option>").join("");
-  const tabBtns = TABS.map(([id, label]) =>
-    '<button type="button" data-tab="' + id + '" aria-selected="false">' + label + "</button>").join("");
-  $("#tabs").innerHTML = tabBtns;
-  $("#bottomNav").innerHTML = tabBtns;
+  $("#rail").innerHTML = '<div class="brand">八字姓名學</div>' + GROUPS.map(([g, label, glyph, hint]) =>
+    '<button type="button" data-group="' + g + '" aria-selected="false"><span class="glyph">' + glyph +
+    "</span><span>" + label + "<small>" + hint + "</small></span></button>").join("");
+  $("#bottomNav").innerHTML = GROUPS.map(([g, label, glyph]) =>
+    '<button type="button" data-group="' + g + '" aria-selected="false"><span class="glyph">' + glyph +
+    "</span>" + label + "</button>").join("");
   syncInputsFromState();
   ["inName","inGender","inSurnameLen","inDate","inTime","inNoTime","inCity","inLon","inTrueSolar"]
     .forEach((id) => $("#" + id).addEventListener("input", () => { readInputs(); render(); }));
   $("#btnChart").addEventListener("click", () => {
-    readInputs(); S.tab = "overview"; saveState(); render();
+    readInputs(); S.tab = "home"; saveState(); render();
     $("#content").scrollIntoView({behavior:"smooth", block:"start"});
   });
   $("#btnExample").addEventListener("click", loadExample);
   $("#btnSaveLib").addEventListener("click", () => { readInputs(); if(saveToLibrary()) render(); });
   document.addEventListener("click", async (e) => {
+    const grp = e.target.closest("[data-group]");
+    if(grp){ S.tab = GROUP_TABS[grp.dataset.group][0][0]; saveState(); render();
+      window.scrollTo({top:0, behavior:"smooth"}); return; }
     const tab = e.target.closest("[data-tab]");
     if(tab){ S.tab = tab.dataset.tab; saveState(); render();
       window.scrollTo({top:0, behavior:"smooth"}); return; }
@@ -3695,7 +3812,7 @@ function init(){
       if(p){ S.input = { name:p.name, gender:p.gender, surnameLen:p.surnameLen || 1,
           birthDate:p.birthDate, birthTime:p.birthTime || "", noTime:!!p.noTime,
           city:p.city || "台北市", longitude:p.longitude || 121.56, useTrueSolar:p.useTrueSolar !== false };
-        S.tab = "overview"; saveState(); syncInputsFromState(); render(); toast("已載入 " + p.name); }
+        S.tab = "home"; saveState(); syncInputsFromState(); render(); toast("已載入 " + p.name); }
     }
     else if(act === "libDelete"){
       const p = S.library.find((x) => String(x.id) === btn.dataset.id);

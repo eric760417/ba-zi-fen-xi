@@ -1,1 +1,1 @@
-{"dependencies": {"@capacitor/android": "^6.2.0", "@capacitor/core": "^6.2.0"}, "description": "八字分析（公版）PWA 與 Android 打包", "devDependencies": {"@capacitor/cli": "^6.2.0"}, "name": "ba-zi-fen-xi", "private": true, "scripts": {"cap:sync": "cap sync android"}, "version": "1.0.0"}
+{"dependencies": {"@capacitor/android": "^6.2.0", "@capacitor/core": "^6.2.0"}, "description": "八字分析（公版）PWA 與 Android 打包", "devDependencies": {"@capacitor/cli": "^6.2.0"}, "name": "ba-zi-fen-xi", "private": true, "scripts": {"cap:sync": "cap sync android"}, "version": "1.0.1"}
