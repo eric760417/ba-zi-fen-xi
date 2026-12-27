@@ -37,6 +37,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ba-zi-fen-xi.apk
-          body: |
-            八字分析 Android APK（Capacitor 打包，未簽章 debug 版）。
-            安裝時手機需允許「未知來源」。資料存放在手機本機。
+         
