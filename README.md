@@ -3,7 +3,7 @@
 八字姓名學工作台：輸入生日、時辰與姓名，一次排八字命盤、五行、姓名五格，再看名字跟八字合不合。
 
 - 線上版：https://eric760417.github.io/ba-zi-fen-xi/
-- Android APK v1.0.1：https://github.com/eric760417/ba-zi-fen-xi/releases/download/v1.0.1/ba-zi-fen-xi.apk （未簽章 debug 版，安裝需允許未知來源；浮動視窗／通知等原生功能未實作）
+- Android APK v1.0.2：https://github.com/eric760417/ba-zi-fen-xi/releases/download/v1.0.2/ba-zi-fen-xi.apk （未簽章 debug 版，安裝需允許未知來源；浮動視窗／通知等原生功能未實作）
 - 資料存放在使用者自己的瀏覽器（localStorage），不同裝置不同步，請定期用 JSON 備份匯出。
 - AI 論命：範本解讀免 Key；進階 AI 請填自己的免費 Key（存本機、費用自付），本專案不含任何 API Key。
 - 命理內容為傳統詮釋，僅供參考。
@@ -13,3 +13,6 @@
 
 ## v1.2.0 人性化 UI 改版（APK v1.0.1）
 主導覽收斂 5 入口（總覽／命盤／姓名學／合盤團隊／工具庫）、手機底部導覽、電腦左側導覽；總覽結論先行（今日運勢大數字、四柱卡片、喜用五行、大運流年時間軸）；藏干十神摺疊、合盤表手機不橫捲、排盤三步驟草稿自動存；44px 觸控、深淺色對比提升，排盤判讀邏輯不變。
+
+## v1.3.0 unslop 改版（APK v1.0.2）
+套用 heydamir/unslop 九道程序「子平命書・批註頁」：墨黑紙白、朱紅印章、髮絲線方角、方章導覽，功能判讀不變。設計方法 unslop by Damir Sokolovsky，CC BY 4.0。
